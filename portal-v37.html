@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma Instruccional</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;500;600&display=swap">
+<style>
+:root{
+  --vino:#3d0f2a;
+  --vino2:#2a0a1d;
+  --guinda:#8c2349;
+  --rosa:#f8e8ef;
+  --jade:#177a57;
+  --jade-s:#e2f4ea;
+  --azul:#2b55c4;
+  --azul-s:#e5ecfc;
+  --fondo:#f3f1f6;
+  --linea:#e7e3ec;
+  --tinta:#1f1a24;
+  --suave:#6c6676;
+  --titulos:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --cuerpo:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --i-dl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3'/%3E%3C/svg%3E");
+  --i-ext:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5'/%3E%3C/svg%3E");
+}
+:root{
+  --i-key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.8 7.8 5.5 5.5 0 017.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3'/%3E%3C/svg%3E");
+  --i-arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E");
+}
+:root{--i-mail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zM22 7l-10 6L2 7'/%3E%3C/svg%3E")}
+:root{
+  --i-copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1'/%3E%3C/svg%3E");
+  --i-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+  --nar:#e8742a;--nar-s:#ffe9d6;--rojo:#d6334f;--rojo-s:#ffe1e6;--amar:#e0a21b;--amar-s:#fff3c9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--cuerpo);line-height:1.55;color:var(--tinta);background:var(--fondo);display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #f2a6c0;outline-offset:2px;border-radius:6px}
+
+/* ---------- Barra lateral ---------- */
+.lateral{background:linear-gradient(180deg,var(--vino),var(--vino2));color:#f4e7ee;position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 16px;display:flex;flex-direction:column;gap:26px}
+.marca{display:flex;align-items:center;gap:12px;padding:0 8px}
+.sello{width:40px;height:40px;border-radius:11px;background:#fff;color:var(--guinda);display:grid;place-items:center;font-family:var(--titulos);font-weight:700}
+.marca strong{display:block;font-family:var(--titulos);font-size:1.02rem;line-height:1.15;color:#fff}
+.marca small{color:#c9a3b4;font-size:.8rem}
+.bloque h2{font-size:.82rem;font-weight:600;color:#c9a3b4;padding:0 10px 8px}
+.enlace,summary{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:.95rem;cursor:pointer;list-style:none;transition:background .15s}
+.lateral .enlace:hover,.lateral summary:hover{background:rgba(255,255,255,.08)}
+.enlace[aria-current]{background:#fff;color:var(--guinda);font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .cuenta{margin-left:auto;font-size:.78rem;color:#c9a3b4}
+summary::after{content:"";width:7px;height:7px;border-right:1.5px solid #c9a3b4;border-bottom:1.5px solid #c9a3b4;transform:rotate(-45deg);transition:transform .2s;margin-left:4px}
+.lateral details[open] > summary{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+details[open] > summary::after{transform:rotate(45deg)}
+.archivos{list-style:none;margin:6px 0 10px 16px;padding-left:12px;border-left:2px solid rgba(255,255,255,.18)}
+.archivos a{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:7px;font-size:.9rem;color:#e6d3dc}
+.archivos a:hover{background:rgba(255,255,255,.08);color:#fff}
+.tipo{font-size:.66rem;font-weight:600;min-width:34px;text-align:center;padding:2px 0;border-radius:4px;background:rgba(255,255,255,.12);color:#f5cfdd}
+.nuevo{margin-left:auto;font-size:.68rem;font-weight:600;color:#7be0b0}
+
+/* ---------- Páginas ---------- */
+main{min-width:0}
+.vista{display:none}
+.vista.activa{display:block}
+.barra{background:#fff;border-bottom:1px solid var(--linea);padding:22px clamp(24px,4vw,56px)}
+.barra h1{font-family:var(--titulos);font-size:1.6rem;line-height:1.1;color:var(--guinda);letter-spacing:-.01em}
+.barra p{color:var(--suave);font-size:.95rem;margin-top:4px}
+.pagina{padding:32px clamp(24px,4vw,56px) 64px;max-width:1240px}
+
+/* Inicio */
+.portada{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:linear-gradient(135deg,#fff 40%,var(--rosa));border:1px solid var(--linea);border-radius:22px;padding:clamp(28px,4vw,52px)}
+.portada .sub{color:var(--suave);margin-bottom:12px}
+.portada h2{font-family:var(--titulos);font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+.portada .ayuda{margin-top:18px;color:var(--suave);max-width:42ch}
+.automata{width:100%;height:auto;color:var(--guinda)}
+.automata text{font-family:var(--titulos);font-size:15px;fill:var(--tinta)}
+.automata .etq{font-size:13px;fill:var(--suave)}
+.inicio-video{max-width:760px;margin-top:28px}
+
+/* Tarjetas */
+.tarjetas{columns:3 300px;column-gap:22px}
+.tarjeta{break-inside:avoid;background:#fff;border-radius:16px;padding:22px;margin-bottom:22px;border-top:5px solid var(--jade);box-shadow:0 1px 2px rgba(40,20,50,.05),0 8px 24px rgba(40,20,50,.06)}
+.tarjeta.azul{border-color:var(--azul)}
+.tarjeta.guinda{border-color:var(--guinda)}
+.tarjeta h3{font-family:var(--titulos);font-size:1.08rem;margin-bottom:4px}
+.nota{color:var(--suave);font-size:.9rem;margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:10px;font-weight:600;font-size:.95rem;background:var(--jade-s);color:var(--jade);transition:background .15s}
+.btn:hover{background:#cdeedd}
+.btn.azul{background:var(--azul-s);color:var(--azul)}
+.btn.azul:hover{background:#d3dffa}
+.btn::after,.fila::after,.det::after,.tema::after{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-dl) center/contain no-repeat;mask:var(--i-dl) center/contain no-repeat;flex-shrink:0}
+.btn.azul::after,.btn.ext::after{-webkit-mask-image:var(--i-ext);mask-image:var(--i-ext)}
+.btn.llave::after{-webkit-mask-image:var(--i-key);mask-image:var(--i-key)}
+.btn::after{order:-1}
+.lista{display:grid;gap:8px}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;background:#f1f9f5;color:#17432f;font-size:.95rem;transition:background .15s}
+.fila:hover{background:var(--jade-s)}
+.fila::after{color:var(--jade)}
+.tarjeta details{margin-top:12px}
+.tarjeta summary{padding:8px 4px;color:var(--jade);font-weight:600}
+.tarjeta summary:hover{background:none}
+.tarjeta summary::after{border-color:var(--jade)}
+.tarjeta details .lista{margin-top:6px}
+
+/* Video (un solo bloque, JS lo mueve a la página activa) */
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,var(--vino),var(--guinda));display:grid;place-items:center;position:relative;overflow:hidden}
+
+/* Filas con detalle */
+.det{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.det:last-child{border-bottom:0;padding-bottom:0}
+.det strong{display:block;font-weight:600;line-height:1.3}
+.det small{color:var(--suave);font-size:.85rem}
+.det::after{color:var(--jade)}
+
+/* Teoría: guión didáctico en lista */
+.guion{background:#fff;border-radius:16px;border-top:5px solid var(--jade);padding:24px;max-width:900px;box-shadow:0 1px 2px rgba(40,20,50,.05),0 8px 24px rgba(40,20,50,.06)}
+.guion-cab{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.guion-cab h2{font-family:var(--titulos);font-size:1.25rem}
+.guion-cab .btn{display:inline-flex}
+.unidades{display:grid;gap:10px}
+.unidad{border:1px solid var(--linea);border-radius:12px;overflow:hidden;background:#fff}
+.unidad[open]{border-color:#c9e8d8}
+.unidad > summary{display:flex;align-items:center;gap:16px;padding:15px 18px;border-radius:0}
+.unidad > summary:hover{background:#f6fbf8}
+.unidad[open] > summary{background:#f1f9f5}
+.unidad > summary::after{border-color:var(--jade)}
+.num{font-family:var(--titulos);font-weight:700;color:var(--guinda);min-width:72px}
+.nombre{font-weight:600}
+.temas{margin-left:auto;background:var(--jade-s);color:var(--jade);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.lista-temas{list-style:none;padding:6px 10px 12px}
+.tema{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border-radius:8px;font-size:.95rem}
+.tema:hover{background:#f1f9f5}
+.tema::after{width:16px;height:16px;color:var(--jade);-webkit-mask-image:var(--i-arr);mask-image:var(--i-arr)}
+
+/* Sobre mí (CV) */
+.cv{background:#fff;border-radius:18px;max-width:1000px;overflow:hidden;box-shadow:0 1px 2px rgba(40,20,50,.05),0 8px 24px rgba(40,20,50,.06)}
+.cv-cab{display:flex;align-items:center;gap:26px;padding:32px clamp(22px,4vw,40px);background:linear-gradient(120deg,var(--vino),var(--guinda));color:#fff}
+.avatar{width:96px;height:96px;flex-shrink:0;border-radius:50%;background:#fff;color:var(--guinda);display:grid;place-items:center;font-family:var(--titulos);font-weight:700;font-size:2.3rem;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
+.cv-cab h2{font-family:var(--titulos);font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.1;letter-spacing:-.01em}
+.cv-cab p{margin-top:6px;color:#f2d8e3;max-width:48ch}
+.cv-cuerpo{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,48px);padding:clamp(22px,4vw,40px)}
+.cv h3{font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--guinda);padding-bottom:10px;margin-bottom:18px;border-bottom:2px solid var(--rosa)}
+.hitos{list-style:none;position:relative}
+.hitos::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--rosa)}
+.hitos li{position:relative;padding:0 0 20px 26px}
+.hitos li:last-child{padding-bottom:0}
+.hitos li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--guinda)}
+.hitos .cuando{display:block;font-family:var(--titulos);font-weight:700;color:var(--guinda);font-size:.9rem}
+.hitos strong{display:block;font-weight:600;line-height:1.35}
+.hitos small{display:block;color:var(--suave);font-size:.88rem;margin-top:2px}
+.exp-texto{color:#3a3442}
+.cv-pie{padding:16px clamp(22px,4vw,40px);border-top:1px solid var(--linea);background:#faf9fc;color:var(--suave);font-style:italic;font-size:.9rem}
+
+/* Contacto */
+.contactos{display:grid;gap:18px;max-width:600px}
+.contacto{display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:#fff;border-radius:16px;border-top:5px solid var(--guinda);padding:22px 24px;box-shadow:0 1px 2px rgba(40,20,50,.05),0 8px 24px rgba(40,20,50,.06)}
+.contacto .icono{width:56px;height:56px;flex-shrink:0;border-radius:14px;background:var(--rosa);display:grid;place-items:center}
+.contacto .icono::before{content:"";width:28px;height:28px;background:var(--guinda);-webkit-mask:var(--i-mail) center/contain no-repeat;mask:var(--i-mail) center/contain no-repeat}
+.contacto .dato{flex:1;min-width:0}
+.copiar{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:9px 14px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--guinda);font:600 .88rem var(--cuerpo);cursor:pointer;transition:background .15s}
+.copiar:hover{background:var(--rosa)}
+.copiar::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--i-copy) center/contain no-repeat;mask:var(--i-copy) center/contain no-repeat}
+.copiar.ok{background:var(--jade-s);color:var(--jade);border-color:#c9e8d8}
+.copiar.ok::before{-webkit-mask-image:var(--i-ok);mask-image:var(--i-ok)}
+.contacto small{display:block;color:var(--suave);font-size:.88rem}
+.contacto a{font-family:var(--titulos);font-weight:700;font-size:clamp(1.1rem,3vw,1.4rem);color:var(--guinda);word-break:break-all}
+.contacto a:hover{text-decoration:underline}
+
+@media (max-width:760px){
+  .cv-cab{flex-direction:column;text-align:center}
+  .cv-cuerpo{grid-template-columns:1fr}
+}
+
+.portada + .tarjetas{margin-top:28px}
+
+/* Video grande (Inicio) */
+.video-grande{margin:28px 0;padding:28px clamp(18px,3vw,36px) 32px}
+.video-grande h3{font-size:1.35rem}
+.video-grande .nota{font-size:.98rem;margin-bottom:18px}
+.video-grande .video{max-width:1000px;margin:0 auto;border-radius:14px}
+
+/* Sitemap */
+#v-sitemap .barra{padding-top:14px;padding-bottom:14px}
+#v-sitemap .pagina{padding-top:22px;padding-bottom:28px}
+.mapa{max-width:1180px}
+.raiz{text-align:center;position:relative;padding-bottom:20px}
+.raiz::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:20px;background:#cfc8d8}
+.raiz .nodo{font-family:var(--titulos);font-weight:700;font-size:1.05rem;padding:10px 34px;border-radius:12px;display:inline-block;border:1.5px solid #d5d1dc;background:#fff}
+.ramas{display:grid;grid-template-columns:1.7fr 1.3fr 1fr 1fr;gap:14px;align-items:start}
+.rama{background:#fff;border-radius:14px;padding:16px;border-top:4px solid #cfc8d8;box-shadow:0 1px 2px rgba(40,20,50,.05),0 8px 24px rgba(40,20,50,.06)}
+.rama.guinda{border-color:var(--guinda)}.rama.verde{border-color:var(--jade)}.rama.azul{border-color:var(--azul)}.rama.amar{border-color:var(--amar)}
+.rama h3{font-family:var(--titulos);font-size:1rem;margin-bottom:10px}
+.rama h3 a:hover{text-decoration:underline}
+.rama h4{font-size:.76rem;font-weight:600;color:var(--suave);margin:8px 0 6px}
+.sub + .sub{margin-top:16px}
+.nodos{display:flex;flex-wrap:wrap;gap:6px}
+.nodo{display:inline-block;padding:5px 10px;border-radius:8px;border:1.5px solid #d5d1dc;background:#fff;font-size:.8rem;font-weight:500;line-height:1.3}
+a.nodo:hover{box-shadow:0 0 0 3px rgba(140,35,73,.18)}
+.nodo small{margin-left:6px;color:var(--suave);font-weight:400;font-size:.7rem}
+.nodo.pag{font-weight:600}
+.nodo.verde{background:var(--jade-s);border-color:var(--jade)}.nodo.azul{background:var(--azul-s);border-color:var(--azul)}.nodo.amar{background:var(--amar-s);border-color:var(--amar)}
+@media (max-width:1100px){.ramas{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+
+/* Pendiente */
+.vacio{border:2px dashed #d8d2e0;border-radius:16px;padding:48px 24px;text-align:center;color:var(--suave);background:#faf9fc}
+
+@media (max-width:900px){
+  body{grid-template-columns:1fr}
+  .lateral{position:static;height:auto;max-height:none}
+  .portada{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside class="lateral">
+  <div class="marca">
+    <div class="sello">IN</div>
+    <div><strong>Plataforma Instruccional</strong><small>Docencia IPN</small></div>
+  </div>
+
+  <nav class="bloque" aria-label="Cursos">
+    <h2>Cursos</h2>
+    <a class="enlace" href="#inicio">Inicio</a>
+    <a class="enlace" href="#compiladores">Compiladores</a>
+    <a class="enlace" href="#teoria">Teoría de la Computación</a>
+  </nav>
+
+  <nav class="bloque" aria-label="Material por parcial">
+    <h2>Material por parcial</h2>
+    <details name="parcial" open>
+      <summary>Primer parcial <span class="cuenta">3</span></summary>
+      <ul class="archivos">
+        <li><a href="archivos/apuntes-u1.pdf" download><span class="tipo">PDF</span>Apuntes, unidad 1<span class="nuevo">Nuevo</span></a></li>
+        <li><a href="archivos/clase-p1.pptx" download><span class="tipo">PPT</span>Presentación de clase</a></li>
+        <li><a href="archivos/ejercicios-p1.docx" download><span class="tipo">DOC</span>Guía de ejercicios</a></li>
+      </ul>
+    </details>
+    <details name="parcial">
+      <summary>Segundo parcial <span class="cuenta">3</span></summary>
+      <ul class="archivos">
+        <li><a href="archivos/apuntes-u2.pdf" download><span class="tipo">PDF</span>Apuntes, unidad 2</a></li>
+        <li><a href="archivos/clase-p2.pptx" download><span class="tipo">PPT</span>Presentación de clase</a></li>
+        <li><a href="archivos/codigo-p2.zip" download><span class="tipo">ZIP</span>Código de ejemplo</a></li>
+      </ul>
+    </details>
+    <details name="parcial">
+      <summary>Tercer parcial <span class="cuenta">3</span></summary>
+      <ul class="archivos">
+        <li><a href="archivos/apuntes-u3.pdf" download><span class="tipo">PDF</span>Apuntes, unidad 3</a></li>
+        <li><a href="archivos/clase-p3.pptx" download><span class="tipo">PPT</span>Presentación de clase</a></li>
+        <li><a href="archivos/rubrica-p3.docx" download><span class="tipo">DOC</span>Rúbrica del proyecto</a></li>
+      </ul>
+    </details>
+  </nav>
+
+  <nav class="bloque" aria-label="General">
+    <h2>General</h2>
+    <a class="enlace" href="#contacto">Contacto</a>
+    <a class="enlace" href="#sobre-mi">Sobre mí</a>
+    <a class="enlace" href="#tesis">Tesis</a>
+    <a class="enlace" href="#sitemap">Sitemap</a>
+  </nav>
+</aside>
+
+<main>
+
+  <!-- INICIO -->
+  <section class="vista" id="v-inicio">
+    <div class="pagina">
+      <div class="portada">
+        <div>
+          <p class="sub">Plataforma de Diseño Instruccional del IPN, UPIICSA</p>
+          <h2>Teoría de la Computación y Compiladores</h2>
+          <p class="ayuda">Elige un parcial en el menú de la izquierda para abrir sus archivos.</p>
+        </div>
+        <svg class="automata" viewBox="0 0 420 220" role="img" aria-label="Diagrama de un autómata finito con tres estados">
+          <defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 110H44" marker-end="url(#p)"/>
+            <circle cx="75" cy="110" r="30"/><circle cx="215" cy="110" r="30"/>
+            <circle cx="355" cy="110" r="30"/><circle cx="355" cy="110" r="24"/>
+            <path d="M105 110H183" marker-end="url(#p)"/><path d="M245 110H323" marker-end="url(#p)"/>
+            <path d="M195 82C175 30 255 30 235 82" marker-end="url(#p)"/>
+            <path d="M335 138C300 200 130 200 95 136" marker-end="url(#p)"/>
+          </g>
+          <text x="69" y="115">q0</text><text x="209" y="115">q1</text><text x="349" y="115">q2</text>
+          <text class="etq" x="140" y="100">a</text><text class="etq" x="280" y="100">b</text>
+          <text class="etq" x="211" y="38">a</text><text class="etq" x="212" y="196">c</text>
+        </svg>
+      </div>
+      <section class="tarjeta guinda video-grande">
+        <h3>Introducción al modelo educativo</h3>
+        <p class="nota">Video de apoyo sobre las 5 opciones de evaluación de la materia.</p>
+        <div data-video></div>
+      </section>
+
+      <div class="tarjetas">
+
+        <article class="tarjeta">
+          <h3>Contrato didáctico</h3>
+          <p class="nota">Descárgalo y llénalo para la primera clase.</p>
+          <a class="btn" href="archivos/contrato-didactico.pdf" download>Descargar contrato</a>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Rúbricas de AA</h3>
+          <p class="nota">Descarga los formatos de evaluación disponibles.</p>
+          <div class="lista">
+            <a class="fila" href="archivos/lista-cotejo.pdf" download>Lista de cotejo</a>
+            <a class="fila" href="archivos/hoja-respuestas.pdf" download>Hoja de respuestas</a>
+            <a class="fila" href="archivos/puntos-ensayo.pdf" download>Puntos básicos para un ensayo</a>
+            <a class="fila" href="archivos/apuntes-tlc-2023.pdf" download>Apuntes TLC 2023</a>
+            <a class="fila" href="archivos/cuestionario-14-nov.pdf" download>Cuestionario 14 nov</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Planeación didáctica</h3>
+          <p class="nota">Temario, fechas y criterios del curso.</p>
+          <a class="btn" href="archivos/planeacion-didactica.pdf" download>Descargar planeación</a>
+        </article>
+
+        <article class="tarjeta azul">
+          <h3>Software JFLAP</h3>
+          <p class="nota">Guía de instalación y uso inicial.</p>
+          <a class="btn azul" href="https://www.jflap.org" target="_blank" rel="noopener">Ir al tutorial</a>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Guías de estudio</h3>
+          <p class="nota">Material de apoyo para repasar y practicar.</p>
+          <div class="lista">
+            <a class="fila" href="archivos/ejercicios-lista.pdf" download>Ejercicios por lista</a>
+            <a class="fila" href="archivos/preguntas-conceptos.pdf" download>Preguntas conceptos</a>
+            <a class="fila" href="archivos/preguntas-glc.pdf" download>Preguntas GLC</a>
+            <a class="fila" href="archivos/evaluacion-glc.pdf" download>Evaluación GLC</a>
+          </div>
+          <details>
+            <summary>Prácticas (MS-DOS y AWK)</summary>
+            <div class="lista">
+              <a class="fila" href="archivos/practicas-msdos.pdf" download>Prácticas MS-DOS</a>
+              <a class="fila" href="archivos/practicas-awk.pdf" download>Prácticas AWK</a>
+            </div>
+          </details>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Evaluaciones de reposición</h3>
+          <a class="btn llave" href="#contacto">Solicitar acceso</a>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Proyectos excelentes</h3>
+          <p class="nota">Consulta ejemplos de trabajos destacados.</p>
+          <a class="det" href="archivos/libro-teoria.pdf" download><span><strong>Libro de Teoría de la Computación</strong><small>Material de apoyo (2023)</small></span></a>
+          <a class="det" href="archivos/prontuario-awk.pdf" download><span><strong>Prontuario AWK</strong><small>Material de apoyo (2023)</small></span></a>
+          <a class="det" href="archivos/codigo-awk.zip" download><span><strong>Código fuente AWK</strong><small>Material de apoyo (2023)</small></span></a>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Material adicional</h3>
+          <p class="nota">Recursos complementarios para la materia.</p>
+          <div class="lista">
+            <a class="fila" href="archivos/guion-didactico.pdf" download>Guión didáctico</a>
+            <a class="fila" href="archivos/practica1-msdos.docx" download>Práctica 1 MS-DOS (Word)</a>
+            <a class="fila" href="archivos/LANGUAGE.TXT" download>LANGUAGE.TXT</a>
+            <a class="fila" href="archivos/que-hace-awk.pdf" download>Qué hace: código en AWK</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Tesis doctoral</h3>
+          <p class="nota">Consulta información relacionada con el proyecto de tesis.</p>
+          <a class="btn ext" href="#tesis">Ver más</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPILADORES -->
+  <section class="vista" id="v-compiladores">
+    <header class="barra"><h1>Compiladores</h1><p>Selecciona una unidad para ver sus temas y continuar con el contenido de la materia.</p></header>
+    <div class="pagina">
+      <div class="guion">
+        <div class="guion-cab">
+          <h2>Guión didáctico por unidades</h2>
+          <a class="btn" href="archivos/guion-didactico.pdf" download>Descargar archivo</a>
+        </div>
+        <div class="unidades">
+      <details class="unidad" open>
+        <summary><span class="num">Unidad V</span><span class="nombre">Análisis léxico (Scanning)</span><span class="temas"></span></summary>
+        <ul class="lista-temas">
+          <li><a class="tema" href="temas/u5-1.html">5.1 Estructura general del lenguaje y Expresiones Regulares</a></li>
+          <li><a class="tema" href="temas/u5-2.html">5.2 Autómatas o Diagramas de transición</a></li>
+          <li><a class="tema" href="temas/u5-3.html">5.3 Tablas de símbolos</a></li>
+          <li><a class="tema" href="temas/u5-4.html">5.4 Manejo de errores</a></li>
+          <li><a class="tema" href="temas/u5-5.html">5.5 Ejercicios de programación de analizadores mediante LEX</a></li>
+          <li><a class="tema" href="temas/u5-6.html">Ejercicios de repaso para la Unidad V</a></li>
+        </ul>
+      </details>
+      <details class="unidad">
+        <summary><span class="num">Unidad VI</span><span class="nombre">Análisis sintáctico (Parsing)</span><span class="temas"></span></summary>
+        <ul class="lista-temas">
+          <li><a class="tema" href="temas/u6-1.html">6.1 Estructura General del Lenguaje y Gramáticas Independientes del contexto</a></li>
+          <li><a class="tema" href="temas/u6-2.html">6.2 Autómatas Sintácticos</a></li>
+          <li><a class="tema" href="temas/u6-3.html">6.3 Algoritmo de conversión</a></li>
+          <li><a class="tema" href="temas/u6-4.html">Ejercicios de repaso para la Unidad VI</a></li>
+        </ul>
+      </details>
+      <details class="unidad">
+        <summary><span class="num">Unidad VII</span><span class="nombre">Análisis semántico</span><span class="temas"></span></summary>
+        <ul class="lista-temas">
+          <li><a class="tema" href="temas/u7-1.html">7.1 Concepto de Semántica</a></li>
+          <li><a class="tema" href="temas/u7-2.html">7.2 Autómatas Semánticos</a></li>
+          <li><a class="tema" href="temas/u7-3.html">7.3 Gramática con atributos y expresión mínima</a></li>
+          <li><a class="tema" href="temas/u7-4.html">7.4 Tablas Semánticas</a></li>
+          <li><a class="tema" href="temas/u7-5.html">7.5 Manejo de errores</a></li>
+          <li><a class="tema" href="temas/u7-6.html">Ejercicios de repaso para la Unidad VII</a></li>
+        </ul>
+      </details>
+      <details class="unidad">
+        <summary><span class="num">Unidad VIII</span><span class="nombre">Proyecto (aplicación de conocimientos)</span><span class="temas"></span></summary>
+        <ul class="lista-temas">
+          <li><a class="tema" href="temas/u8-1.html">8.1 Elaboración del Proyecto</a></li>
+        </ul>
+      </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEORÍA DE LA COMPUTACIÓN -->
+  <section class="vista" id="v-teoria">
+    <header class="barra"><h1>Teoría de la Computación</h1><p>Selecciona una unidad para ver sus temas y continuar con el contenido de la materia.</p></header>
+    <div class="pagina">
+      <div class="guion">
+        <div class="guion-cab">
+          <h2>Guión didáctico por unidades</h2>
+          <a class="btn" href="archivos/guion-didactico.pdf" download>Descargar archivo</a>
+        </div>
+        <div class="unidades">
+      <details class="unidad" open>
+        <summary><span class="num">Unidad I</span><span class="nombre">Introducción</span><span class="temas"></span></summary>
+        <ul class="lista-temas">
+          <li><a class="tema" href="temas/u1-1.html">1.1 Presentación del Profesor, Objetivos del Curso, Descripción del Temario y Forma de Evaluación</a></li>
+          <li><a class="tema" href="temas/u1-2.html">Ejercicios de repaso para la Unidad I</a></li>
+          <li><a class="tema" href="temas/u1-3.html">Formato Markdown</a></li>
+        </ul>
+      </details>
+      <details class="unidad">
+        <summary><span class="num">Unidad II</span><span class="nombre">Traductores</span><span class="temas"></span></summary>
+        <ul class="lista-temas">
+          <li><a class="tema" href="temas/u2-1.html">2.1 Introducción a la teoría, para la construcción de un compilador</a></li>
+          <li><a class="tema" href="temas/u2-2.html">2.2 Concepto de comunicación</a></li>
+          <li><a class="tema" href="temas/u2-3.html">2.3 Concepto de traductor</a></li>
+          <li><a class="tema" href="temas/u2-4.html">2.4 Traductores</a></li>
+          <li><a class="tema" href="temas/u2-5.html">Ejercicios de repaso para la Unidad II</a></li>
+        </ul>
+      </details>
+      <details class="unidad">
+        <summary><span class="num">Unidad III</span><span class="nombre">Lenguajes</span><span class="temas"></span></summary>
+        <ul class="lista-temas">
+          <li><a class="tema" href="temas/u3-1.html">3.1 Lenguajes</a></li>
+          <li><a class="tema" href="temas/u3-2.html">3.2 Lenguajes Formales y Naturales</a></li>
+          <li><a class="tema" href="temas/u3-3.html">3.3 Comunicación Hombre-Máquina y Ergonomía</a></li>
+          <li><a class="tema" href="temas/u3-4.html">Ejercicios de repaso para la Unidad III</a></li>
+        </ul>
+      </details>
+      <details class="unidad">
+        <summary><span class="num">Unidad IV</span><span class="nombre">El compilador</span><span class="temas"></span></summary>
+        <ul class="lista-temas">
+          <li><a class="tema" href="temas/u4-1.html">4.1 Proceso de Interpretación</a></li>
+          <li><a class="tema" href="temas/u4-2.html">4.2 Proceso de Compilación</a></li>
+          <li><a class="tema" href="temas/u4-3.html">4.3 Fases y Componentes</a></li>
+          <li><a class="tema" href="temas/u4-4.html">4.4 Optimización de código</a></li>
+          <li><a class="tema" href="temas/u4-5.html">Ejercicios de repaso para la Unidad IV</a></li>
+        </ul>
+      </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="vista" id="v-sobre-mi">
+    <header class="barra"><h1>Sobre mí</h1></header>
+    <div class="pagina">
+      <article class="cv">
+        <div class="cv-cab">
+          <div class="avatar" aria-hidden="true">SM</div>
+          <div>
+            <h2>Sara Méndez García</h2>
+            <p>Profesor de carrera, tiempo completo del IPN en UPIICSA desde 1991.</p>
+          </div>
+        </div>
+        <div class="cv-cuerpo">
+          <section>
+            <h3>Formación académica</h3>
+            <ul class="hitos">
+              <li><span class="cuando">1979 – 1983</span><strong>Licenciatura en Ciencias de la Informática</strong><small>Cédula: 1682351</small></li>
+              <li><span class="cuando">2000 – 2005</span><strong>Candidato a Maestría en Ciencias (Informática)</strong><small>IPN-SEPI-UPIICSA</small></li>
+              <li><span class="cuando">2020 – 2023</span><strong>Maestría en Educación, con mención honorífica</strong><small>Cédula: 13292903</small></li>
+              <li><span class="cuando">Doctorado</span><strong>Metodología de las ciencias del aprendizaje</strong><small>Dictamen favorable, cédula en trámite</small></li>
+              <li><span class="cuando">Doctorado</span><strong>Educación, con tesis</strong><small>“Diseño instruccional para Teoría de la Computación y Compiladores”</small></li>
+            </ul>
+          </section>
+          <section>
+            <h3>Experiencia laboral</h3>
+            <ul class="hitos">
+              <li><span class="cuando">1975 – 2000</span><p class="exp-texto">Auxiliar contable, contador de costos, programación, analista de sistemas y líder de proyectos en bancos, aseguradoras, afianzadoras, Sistemas Televisa, entre otras.</p></li>
+            </ul>
+          </section>
+        </div>
+        <p class="cv-pie">Semblanza discreta conforme a lo solicitado en el diseño instruccional.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="vista" id="v-contacto">
+    <header class="barra"><h1>Contacto</h1><p>Para dudas, aclaraciones o solicitudes relacionadas con la materia.</p></header>
+    <div class="pagina">
+      <div class="contactos">
+        <div class="contacto">
+          <div class="icono" aria-hidden="true"></div>
+          <div class="dato"><small>Correo institucional</small><a href="mailto:smendez@ipn.mx">smendez@ipn.mx</a></div>
+          <button class="copiar" type="button" data-copiar="smendez@ipn.mx" aria-label="Copiar correo institucional"><span>Copiar</span></button>
+        </div>
+        <div class="contacto">
+          <div class="icono" aria-hidden="true"></div>
+          <div class="dato"><small>Correo personal</small><a href="mailto:sariuxg@gmail.com">sariuxg@gmail.com</a></div>
+          <button class="copiar" type="button" data-copiar="sariuxg@gmail.com" aria-label="Copiar correo personal"><span>Copiar</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITEMAP -->
+  <section class="vista" id="v-sitemap">
+    <header class="barra"><h1>Sitemap</h1><p>Así está organizada la plataforma. Los nodos de color son páginas; los blancos son contenido dentro de ellas.</p></header>
+    <div class="pagina"><div class="mapa">
+      <div class="raiz"><span class="nodo">Plataforma Instruccional</span></div>
+      <div class="ramas">
+        <article class="rama guinda"><h3><a href="#inicio">Inicio</a></h3><h4>Contenido de la página</h4><div class="nodos"><span class="nodo ">Video de introducción</span><span class="nodo ">Contrato didáctico</span><span class="nodo ">Planeación didáctica</span><span class="nodo ">Rúbricas de AA</span><span class="nodo ">Software JFLAP</span><span class="nodo ">Guías de estudio</span><span class="nodo ">Material adicional</span><span class="nodo ">Proyectos excelentes</span><a class="nodo " href="#contacto">Evaluaciones de reposición</a><a class="nodo " href="#tesis">Tesis doctoral</a></div></article>
+        <article class="rama verde"><h3>Cursos</h3><div class="sub"><a class="nodo verde pag" href="#teoria">Teoría de la Computación</a><h4>Guión didáctico</h4><div class="nodos"><span class="nodo ">I Introducción</span><span class="nodo ">II Traductores</span><span class="nodo ">III Lenguajes</span><span class="nodo ">IV El compilador</span></div></div><div class="sub"><a class="nodo verde pag" href="#compiladores">Compiladores</a><h4>Guión didáctico</h4><div class="nodos"><span class="nodo ">V Análisis léxico</span><span class="nodo ">VI Análisis sintáctico</span><span class="nodo ">VII Análisis semántico</span><span class="nodo ">VIII Proyecto</span></div></div></article>
+        <article class="rama azul"><h3>Material por parcial</h3><h4>Se abren desde el menú lateral</h4><div class="nodos"><span class="nodo azul">Primer parcial</span><span class="nodo azul">Segundo parcial</span><span class="nodo azul">Tercer parcial</span></div></article>
+        <article class="rama amar"><h3>General</h3><div class="nodos"><a class="nodo amar pag" href="#contacto">Contacto</a><a class="nodo amar pag" href="#sobre-mi">Sobre mí</a><a class="nodo amar pag" href="#tesis">Tesis<small>por llenar</small></a><a class="nodo amar pag" href="#sitemap">Sitemap</a></div></article>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- PÁGINAS POR LLENAR (Tesis) -->
+  <section class="vista" id="v-pendiente">
+    <header class="barra"><h1 id="titulo-pendiente"></h1></header>
+    <div class="pagina"><div class="vacio">Aquí irá el contenido de esta sección.</div></div>
+  </section>
+
+</main>
+
+<!-- El video vive aquí una sola vez; el script lo coloca en la página abierta. Para cambiarlo, edita el ID (lo que va después de /embed/) -->
+<div class="video" id="video">
+  <iframe src="https://www.youtube.com/embed/pv8lCZRJdHE?rel=0&enablejsapi=1" title="Video de introducción" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+
+<script>
+const video = document.getElementById('video');
+function mostrar() {
+  const id = location.hash.slice(1) || 'inicio';
+  const propia = document.getElementById('v-' + id);
+  const vista = propia || document.getElementById('v-pendiente');
+  const enlace = document.querySelector('.lateral a[href="#' + id + '"]');
+  document.querySelectorAll('.vista').forEach(v => v.classList.toggle('activa', v === vista));
+  document.querySelectorAll('.enlace').forEach(a => a.toggleAttribute('aria-current', a === enlace));
+  if (!propia) document.getElementById('titulo-pendiente').textContent = enlace ? enlace.textContent : 'Inicio';
+  const hueco = vista.querySelector('[data-video]');
+  if (hueco) { if (video.parentNode !== hueco) hueco.appendChild(video); }
+  else {
+    const f = video.querySelector('iframe');
+    if (f && f.contentWindow) f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube.com');
+  }
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('details').forEach(d => {
+  const n = d.querySelectorAll('li').length;
+  const t = d.querySelector('.temas'), c = d.querySelector('.cuenta');
+  if (t) t.textContent = n + (n === 1 ? ' tema' : ' temas');
+  if (c) c.textContent = n;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copiar]');
+  if (!b) return;
+  const texto = b.dataset.copiar, rotulo = b.querySelector('span');
+  const listo = () => {
+    b.classList.add('ok'); rotulo.textContent = 'Copiado';
+    setTimeout(() => { b.classList.remove('ok'); rotulo.textContent = 'Copiar'; }, 1800);
+  };
+  const respaldo = () => {
+    const t = document.createElement('textarea');
+    t.value = texto; t.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(t); t.select();
+    try { if (document.execCommand('copy')) listo(); } catch (_) {}
+    t.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(listo, respaldo);
+  else respaldo();
+});
+window.addEventListener('hashchange', mostrar);
+mostrar();
+</script>
+</body>
+</html>
