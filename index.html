@@ -59,7 +59,10 @@ details[open] > summary::after{transform:rotate(45deg)}
 .archivos a:hover{background:rgba(255,255,255,.08);color:#fff}
 .tipo{font-size:.66rem;font-weight:600;min-width:34px;text-align:center;padding:2px 0;border-radius:4px;background:rgba(255,255,255,.12);color:#f5cfdd}
 .nuevo{margin-left:auto;font-size:.68rem;font-weight:600;color:#7be0b0}
-
+.menu{display:flex;flex-direction:column;gap:26px}
+.menu-btn{display:none;margin-left:auto;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:transparent;color:#fff;font:600 .9rem var(--cuerpo);cursor:pointer}
+.menu-btn:hover{background:rgba(255,255,255,.1)}
+.barras{width:16px;height:2px;background:currentColor;box-shadow:0 5px currentColor,0 -5px currentColor}
 /* ---------- Páginas ---------- */
 main{min-width:0}
 .vista{display:none}
@@ -209,7 +212,10 @@ a.nodo:hover{box-shadow:0 0 0 3px rgba(140,35,73,.18)}
 
 @media (max-width:900px){
   body{grid-template-columns:1fr}
-  .lateral{position:static;height:auto;max-height:none}
+  .lateral{position:sticky;top:0;z-index:20;height:auto;max-height:100vh;padding:12px 16px;gap:0}
+  .menu-btn{display:inline-flex}
+  .menu{display:none;padding:16px 0 8px}
+  .lateral.abierto .menu{display:flex}
   .portada{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -221,8 +227,10 @@ a.nodo:hover{box-shadow:0 0 0 3px rgba(140,35,73,.18)}
   <div class="marca">
     <div class="sello">IN</div>
     <div><strong>Plataforma Instruccional</strong><small>Docencia IPN</small></div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="barras" aria-hidden="true"></span>Menú</button>
   </div>
 
+  <div class="menu" id="menu">
   <nav class="bloque" aria-label="Cursos">
     <h2>Cursos</h2>
     <a class="enlace" href="#inicio">Inicio</a>
@@ -270,6 +278,7 @@ a.nodo:hover{box-shadow:0 0 0 3px rgba(140,35,73,.18)}
     <a class="enlace" href="#tesis">Tesis</a>
     <a class="enlace" href="#sitemap">Sitemap</a>
   </nav>
+  </div>
 </aside>
 
 <main>
@@ -614,6 +623,15 @@ document.addEventListener('click', e => {
   };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(listo, respaldo);
   else respaldo();
+});
+const lateral = document.querySelector('.lateral'), botonMenu = document.querySelector('.menu-btn');
+botonMenu.addEventListener('click', () => {
+  const abierto = lateral.classList.toggle('abierto');
+  botonMenu.setAttribute('aria-expanded', abierto);
+});
+window.addEventListener('hashchange', () => {
+  lateral.classList.remove('abierto');
+  botonMenu.setAttribute('aria-expanded', 'false');
 });
 window.addEventListener('hashchange', mostrar);
 mostrar();
